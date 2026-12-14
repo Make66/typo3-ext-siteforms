@@ -1,9 +1,11 @@
 # Site forms (EXT:siteforms)
 
-Multi-site support for the database storage of the TYPO3 form framework (EXT:form).
+Multi-site support for the database storage of the TYPO3 form framework (EXT:form), and
+accessible client-side validation for its frontend forms.
 
 In an installation with several sites, each site's forms are stored with that site, get a
-site-specific identifier, and appear only in that site's form plugin.
+site-specific identifier, and appear only in that site's form plugin. In the frontend, every form
+checks its fields in the browser before it is sent, with the same rules and messages as the server.
 
 | | |
 |---|---|
@@ -45,9 +47,12 @@ core.
 - The form plugin's picker lists **only the forms of the content element's site**, for admins
   too.
 - The CLI command **`siteforms:assign`** moves existing forms, for example from pid 0, to a site.
+- **Client-side validation** in the frontend, with the server's error messages, an error summary
+  and WCAG 2.2 AA in mind. See "Client-side validation".
 - Labels in English and German.
 
-There is no configuration, no site set and no database table of its own.
+There is no site set and no database table of its own. The only configuration is the
+client-side validation switch, see "Switching it off".
 
 ## Installation
 
@@ -159,13 +164,123 @@ prefixed identifier (`contactForm` becomes `site-a-contactForm`). It writes dire
 database (no DataHandler, no backend user needed) and flushes the page caches, because rendered
 pages contain the old identifier. Content elements reference forms by uid, so they keep working.
 
+## Client-side validation
+
+### Why
+
+EXT:form validates only on the server. Users learn about a missing or wrong value after a full
+round trip. Core already renders some HTML5 attributes (`required`, `minlength`, `min`, …), but
+browser validation is not a solution:
+
+- Many themes, Bootstrap Package among them, render forms with `novalidate`, so the browser checks
+  nothing.
+- The browser's error bubbles disappear after a few seconds, are not reliably announced by screen
+  readers, use the browser's language instead of the page's, and have different texts than the
+  server.
+- Most of EXT:form's validators (string length with a message, regular expressions, counts, file
+  size, date ranges) have no HTML5 counterpart.
+
+### What it does
+
+- Each field gets its validation rules as JSON (`data-siteforms-rules`) on its wrapper. The
+  messages are **translated on the server** with EXT:form's own `TranslationService`, so they are
+  identical to the messages after a server round trip: per-element `validationErrorMessages`,
+  form translation files and the page language all apply.
+- **When it checks:** a field the user changed is checked when focus leaves it. Moving between
+  the options of one radio or checkbox group doesn't count as leaving it. Once a field shows an
+  error, it is checked on every change, so the error disappears as soon as the value is valid.
+  On submit, every field of the current form page is checked.
+- **Error summary:** if a submit finds errors, nothing is sent. An error summary at the top of the
+  form page lists every error as a link to its field, and receives focus. The same summary is
+  built from server-side errors after a round trip. Errors with no client-side rule (for example
+  custom validators) therefore look the same.
+- **Inline errors:** the message appears below the field. The control gets `aria-invalid="true"`,
+  and the message's id is added to `aria-describedby` (the field description stays). For radio and
+  checkbox groups, the group carries `aria-describedby` and every option carries `aria-invalid`.
+  The form's `errorClassAttribute` (Bootstrap: `is-invalid`) is set on the wrapper and the controls.
+- **No double announcements:** inline errors have no `role="alert"`. The focused summary is what
+  screen readers announce.
+- **Required fields:** the `*` mark is `aria-hidden`. Screen readers announce the `required`
+  attribute instead. A note "Fields marked with * are required." is shown on pages with required
+  fields.
+- **Buttons:** the "previous" button (`formnovalidate`) is never blocked. After a valid submit, the
+  submit button is disabled to prevent double submits, and enabled again when the user comes back
+  with the browser's back button.
+- **Server stays authoritative.** Every value is validated again on the server. The client rules
+  are deliberately lenient where browser and PHP differ (e-mail syntax, regular expressions), so the
+  client never rejects a value the server would accept.
+- **Without JavaScript** everything works as before: server validation, and native browser
+  validation where the theme doesn't set `novalidate`.
+
+### Validator mapping
+
+| EXT:form validator | Client rule |
+|---|---|
+| NotEmpty | required (a file uploaded on an earlier form page counts as filled) |
+| EmailAddress | `something@something` (lenient; the server does the real check) |
+| StringLength | minimum/maximum characters, line breaks counted as two like the server receives them |
+| Number, Integer, Float | the same syntax checks as the Extbase validators |
+| NumberRange | number, then range |
+| Alphanumeric | letters and digits (Unicode) |
+| Text | no `<` followed by a non-space character, as `strip_tags()` |
+| RegularExpression | the PCRE pattern as JavaScript `RegExp`. Patterns with modifiers other than `i`, `m`, `s`, `u`, or that JavaScript can't compile, are left to the server. |
+| Count (MultiCheckbox, MultiSelect) | number of selected options |
+| FileSize (FileUpload, ImageUpload) | file size via the File API |
+| `allowedMimeTypes` of FileUpload / ImageUpload | the browser's MIME type of the chosen file. Files the browser reports no type for are left to the server. |
+| DateRange (Date element) | minimum/maximum date; relative dates such as `today` or `-18 years` are resolved when the form renders |
+| any other validator | not checked in the browser, only on the server |
+
+As on the server, every rule except "required" accepts an empty value.
+
+### How it's built
+
+- `Configuration/Form/ClientValidation/config.yaml` is a form configuration set (auto-discovered by
+  EXT:form, priority 200). It adds `renderingOptions.siteformsClientValidation: true` and the
+  partial root path `100: EXT:siteforms/Resources/Private/Frontend/Partials/`.
+- Partials, copies of core's with small changes:
+  - `Field/Field.fluid.html`: the data attributes on the wrapper, and an always-present (hidden)
+    error container `<uniqueIdentifier>-errors`, so `aria-describedby` can point to it.
+  - `Field/Required.fluid.html`: `aria-hidden` on the `*`.
+  - `Page.fluid.html`: the error summary, the required-field note, and the CSS and JavaScript
+    assets.
+- The form template (`Form.fluid.html`) is **not** overridden. Theme wrappers such as Bootstrap
+  Package's stay intact. The JavaScript finds each form through its error summary and sets
+  `novalidate` itself.
+- `Classes/ViewHelpers/ClientRulesViewHelper.php` (`siteforms:clientRules`) maps validators to
+  rules and translates their messages.
+- `Resources/Public/JavaScript/form-validation.js`: a dependency-free ES module, no build step.
+- `Resources/Public/Css/form-validation.css`: minimal styles. Error text has a contrast above
+  4.5:1 and a warning sign, so colour isn't the only signal. The summary has a visible focus
+  outline. Themes can override everything.
+
+If a site package overrides `Field/Field`, `Field/Required` or `Page` itself, it needs a partial
+root path key above 100 and should take over the changes listed above.
+
+### Switching it off
+
+- For one form, set this in its definition:
+
+  ```yaml
+  renderingOptions:
+    siteformsClientValidation: false
+  ```
+
+- For the whole installation, disable the form configuration set (in `config/system/additional.php`):
+
+  ```php
+  $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['form']['disabledSets'][] = 'taketool/siteforms-client-validation';
+  ```
+
 ## Limitations
 
 - Only the **database** storage is site-aware. YAML forms in extensions or file mounts are shared
   by all sites, as in core.
 - If two sites share the same root page, the first one found owns that storage location.
+- Client-side validation covers the validators listed in "Validator mapping". Custom validators
+  are checked on the server only.
 - The extension builds on core classes marked `@internal` (`DatabaseStorageAdapter`,
-  `FormDefinitionRepository`, `DatabasePermissionChecker`). Check them after TYPO3 updates.
+  `FormDefinitionRepository`, `DatabasePermissionChecker`, `TranslationService`). Check them after
+  TYPO3 updates.
 
 ## License
 

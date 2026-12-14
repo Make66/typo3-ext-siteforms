@@ -8,6 +8,11 @@ database storage (TYPO3 v14.3+, table `form_definition`) multi-site:
 - The form plugin's picker lists only the forms of the content element's site.
 - `siteforms:assign <uid> <site>` moves existing forms.
 
+It also adds accessible client-side validation to EXT:form frontend forms (form configuration set
+`Configuration/Form/ClientValidation/`, partials in `Resources/Private/Frontend/Partials/`,
+`ClientRulesViewHelper`, `Resources/Public/JavaScript/form-validation.js`). Messages must stay
+identical to the server's, and the server stays authoritative.
+
 This is a public extension (TER). Keep code, labels and README free of installation- or
 customer-specific details such as site names, page uids or domains.
 
@@ -16,4 +21,5 @@ anything, and keep explanations there rather than in code comments. Every label 
 (`locallang.xlf`) and German (`de.locallang.xlf`).
 
 Core classes used here (`DatabaseStorageAdapter`, `FormDefinitionRepository`,
-`DatabasePermissionChecker`) are `@internal`. After a TYPO3 update, check them first.
+`DatabasePermissionChecker`, `TranslationService`) are `@internal`. The partials are copies of
+core's EXT:form partials. After a TYPO3 update, check them first.

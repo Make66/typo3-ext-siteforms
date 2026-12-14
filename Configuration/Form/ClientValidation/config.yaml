@@ -1,0 +1,12 @@
+name: taketool/siteforms-client-validation
+label: 'Site forms: client-side validation'
+priority: 200
+
+prototypes:
+  standard:
+    formElementsDefinition:
+      Form:
+        renderingOptions:
+          siteformsClientValidation: true
+          partialRootPaths:
+            100: 'EXT:siteforms/Resources/Private/Frontend/Partials/'

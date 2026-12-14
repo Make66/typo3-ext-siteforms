@@ -12,6 +12,15 @@
             <trans-unit id="picker.otherSite" xml:space="preserve">
                 <source>(other site)</source>
             </trans-unit>
+            <trans-unit id="clientValidation.summary.title.one" xml:space="preserve">
+                <source>Please correct 1 error:</source>
+            </trans-unit>
+            <trans-unit id="clientValidation.summary.title.other" xml:space="preserve">
+                <source>Please correct {count} errors:</source>
+            </trans-unit>
+            <trans-unit id="clientValidation.requiredNote" xml:space="preserve">
+                <source>Fields marked with * are required.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

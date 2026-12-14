@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<formvh:renderRenderable renderable="{page}">
+    <f:if condition="{page.label}">
+        <h2>{formvh:translateElementProperty(element: page, property: 'label')}</h2>
+    </f:if>
+    <f:if condition="{page.rootForm.renderingOptions.siteformsClientValidation}">
+        <f:variable name="ll" value="LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:" />
+        <f:asset.css identifier="siteformsValidation" href="EXT:siteforms/Resources/Public/Css/form-validation.css" />
+        <f:asset.script identifier="siteformsValidation" src="EXT:siteforms/Resources/Public/JavaScript/form-validation.js" type="module" />
+        <div
+            id="{page.rootForm.identifier}-error-summary"
+            class="siteforms-error-summary"
+            tabindex="-1"
+            role="group"
+            aria-labelledby="{page.rootForm.identifier}-error-summary-title"
+            hidden
+            data-siteforms-summary
+            data-error-class="{page.rootForm.renderingOptions.fieldProperties.errorClassAttribute}"
+            data-title-one="{f:translate(key: '{ll}clientValidation.summary.title.one')}"
+            data-title-other="{f:translate(key: '{ll}clientValidation.summary.title.other')}"
+        >
+            <h2 id="{page.rootForm.identifier}-error-summary-title" class="siteforms-error-summary-title"></h2>
+            <ul class="siteforms-error-summary-list"></ul>
+        </div>
+        <p class="siteforms-required-note" hidden>
+            <f:translate key="{ll}clientValidation.requiredNote" />
+        </p>
+    </f:if>
+    <f:for each="{page.elements}" as="element">
+        <f:render partial="{element.templateName}" arguments="{element: element}" />
+    </f:for>
+</formvh:renderRenderable>
+</html>

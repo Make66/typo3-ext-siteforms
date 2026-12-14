@@ -1,0 +1,53 @@
+/* Client-side validation of EXT:siteforms, see README.md */
+
+.siteforms-error-summary {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 3px solid #b3261e;
+    border-radius: 0.25rem;
+    background: #fff;
+    color: #1f1f1f;
+}
+
+.siteforms-error-summary:focus {
+    outline: 3px solid #1a5fb4;
+    outline-offset: 2px;
+}
+
+.siteforms-error-summary-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+}
+
+.siteforms-error-summary-list {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.siteforms-error-summary-list a {
+    color: #b3261e;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.siteforms-error-summary-list a:focus-visible {
+    outline: 3px solid #1a5fb4;
+    outline-offset: 2px;
+}
+
+/* Themes such as Bootstrap hide .invalid-feedback unless a sibling has .is-invalid. */
+.siteforms-error:not([hidden]) {
+    display: block;
+    color: #b3261e;
+}
+
+.siteforms-error:not([hidden])::before {
+    content: "\26A0\FE0E\00A0";
+    content: "\26A0\FE0E\00A0" / "";
+}
+
+.siteforms-error[hidden],
+.siteforms-error-summary[hidden],
+.siteforms-required-note[hidden] {
+    display: none;
+}

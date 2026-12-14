@@ -1,0 +1,66 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" xmlns:siteforms="http://typo3.org/ns/Taketool/Siteforms/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+    <f:variable name="fieldProperties" value="{element.rootForm.renderingOptions.fieldProperties}" />
+    <f:variable name="containerErrorClass">{f:if(condition: '{validationResults.errors.0}', then: ' {fieldProperties.errorClassAttribute}')}</f:variable>
+    <f:if condition="{element.rootForm.renderingOptions.siteformsClientValidation}">
+        <f:then>
+            <f:variable name="clientLabel" value="{formvh:translateElementProperty(element: element, property: 'label') -> f:format.stripTags()}" />
+            <f:variable name="clientRules" value="{siteforms:clientRules(element: element)}" />
+            <f:variable name="clientAttributes" value="{'data-siteforms-field': element.uniqueIdentifier, 'data-siteforms-label': clientLabel, 'data-siteforms-rules': clientRules}" />
+        </f:then>
+        <f:else>
+            <f:variable name="clientAttributes" value="{}" />
+        </f:else>
+    </f:if>
+    <f:if condition="{renderFieldset} == 1">
+        <f:then>
+            <fieldset class="{element.properties.fieldsetClassAttribute}{containerErrorClass}" {f:render(section: 'Attributes', arguments: {attributes: clientAttributes}) -> f:format.raw()}>
+                <legend class="{f:if(condition: '{doNotShowLabel} == 1', then: ' {fieldProperties.visuallyHiddenClassAttribute}')}">{formvh:translateElementProperty(element: element, property: 'label')}
+                    <f:if condition="{element.required}">
+                        <f:render partial="Field/Required" arguments="{element: element}"/>
+                    </f:if>
+                </legend>
+                <f:render section="Element" arguments="{_all}"/>
+            </fieldset>
+        </f:then>
+        <f:else>
+            <div class="{element.properties.containerClassAttribute}{containerErrorClass}" {f:render(section: 'Attributes', arguments: {attributes: clientAttributes}) -> f:format.raw()}>
+                <f:if condition="{doNotShowLabel} != 1">
+                    <label class="{element.properties.labelClassAttribute}" for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}
+                        <f:if condition="{element.required}">
+                            <f:render partial="Field/Required" arguments="{element: element}"/>
+                        </f:if>
+                    </label>
+                </f:if>
+                <f:render section="Element" arguments="{_all}"/>
+            </div>
+        </f:else>
+    </f:if>
+</f:form.validationResults>
+
+<f:section name="Attributes"><f:for each="{attributes}" as="value" key="name"><f:if condition="{value}"> {name}="{value}"</f:if></f:for></f:section>
+
+<f:section name="Element">
+    <f:format.raw>{elementContent}</f:format.raw>
+    <f:if condition="{renderFieldset} != 1">
+        <f:then>
+            <f:if condition="{validationResults.flattenedErrors}">
+                <f:then>
+                    <span id="{element.uniqueIdentifier}-errors" class="{fieldProperties.errorMsgClassAttribute} siteforms-error"><f:for each="{validationResults.errors}" as="error" iteration="i"><f:format.htmlspecialchars>{formvh:translateElementError(element: element, error: error)}</f:format.htmlspecialchars><f:if condition="{i.isLast}"><f:else><br/></f:else></f:if></f:for></span>
+                </f:then>
+                <f:else if="{element.rootForm.renderingOptions.siteformsClientValidation}">
+                    <span id="{element.uniqueIdentifier}-errors" class="{fieldProperties.errorMsgClassAttribute} siteforms-error" hidden></span>
+                </f:else>
+            </f:if>
+        </f:then>
+        <f:else>
+            <f:if condition="!{validationResults.flattenedErrors} && {element.rootForm.renderingOptions.siteformsClientValidation}">
+                <span id="{element.uniqueIdentifier}-errors" class="{fieldProperties.errorMsgClassAttribute} siteforms-error" hidden></span>
+            </f:if>
+        </f:else>
+    </f:if>
+    <f:if condition="{element.properties.elementDescription}">
+        <span id="{element.uniqueIdentifier}-desc" class="{fieldProperties.descriptionClassAttribute}">{formvh:translateElementProperty(element: element, property: 'elementDescription')}</span>
+    </f:if>
+</f:section>
+</html>

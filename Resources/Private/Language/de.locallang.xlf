@@ -15,6 +15,18 @@
                 <source>(other site)</source>
                 <target>(andere Website)</target>
             </trans-unit>
+            <trans-unit id="clientValidation.summary.title.one" xml:space="preserve">
+                <source>Please correct 1 error:</source>
+                <target>Bitte korrigieren Sie 1 Fehler:</target>
+            </trans-unit>
+            <trans-unit id="clientValidation.summary.title.other" xml:space="preserve">
+                <source>Please correct {count} errors:</source>
+                <target>Bitte korrigieren Sie {count} Fehler:</target>
+            </trans-unit>
+            <trans-unit id="clientValidation.requiredNote" xml:space="preserve">
+                <source>Fields marked with * are required.</source>
+                <target>Mit * markierte Felder sind Pflichtfelder.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
