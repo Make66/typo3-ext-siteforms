@@ -349,8 +349,11 @@ do both.
 
 ## Submissions module
 
-"Form submissions" (`siteforms_submissions`) sits in the "Content" group, after "Forms". The icon is the
-forms icon on the extension's red. The module has the page tree. The selected page's site decides
+"Form submissions" (`siteforms_submissions`) sits in the "Content" group, after "Forms". The icon is
+the core's forms icon with a second sheet behind it, offset to the bottom right like a shadow cast by light
+from the top left. The second sheet shows that the module holds many submitted forms. The sheet uses the
+core icons' secondary style (`currentColor` at 40 % opacity), so the icon follows the backend's light and
+dark themes. The module has the page tree. The selected page's site decides
 which submissions are shown. Pages outside any site show a hint.
 
 - **Overview:** one panel per form, **the form with the most recent submission first**. Each panel
