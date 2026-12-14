@@ -1,0 +1,74 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <f:be.pageRenderer includeJavaScriptModules="{0: '@typo3/backend/modal.js'}" />
+    <f:variable name="ll" value="LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:" />
+
+    <h1><f:translate key="{ll}module.title" /> – {siteLabel}</h1>
+
+    <f:if condition="{canModify}">
+        <form method="post" action="{f:be.uri(route: 'siteforms_submissions.purge')}" class="row row-cols-auto g-2 align-items-end mb-4">
+            <input type="hidden" name="id" value="{id}" />
+            <div class="col">
+                <label for="siteforms-purge-days" class="form-label"><f:translate key="{ll}module.purge.label" /></label>
+                <select id="siteforms-purge-days" name="days" class="form-select">
+                    <f:for each="{allowedDays}" as="days">
+                        <option value="{days}">{f:translate(key: '{ll}module.purge.days', arguments: {0: days})}</option>
+                    </f:for>
+                </select>
+            </div>
+            <div class="col">
+                <button
+                    type="submit"
+                    class="btn btn-default t3js-modal-trigger"
+                    data-severity="error"
+                    data-title="{f:translate(key: '{ll}module.purge.confirm.title')}"
+                    data-bs-content="{f:translate(key: '{ll}module.purge.confirm.message', arguments: {0: siteLabel})}"
+                    data-button-close-text="{f:translate(key: 'cancel', domain: 'core.common')}"
+                    data-button-ok-text="{f:translate(key: 'delete', domain: 'core.common')}"
+                >
+                    <core:icon identifier="actions-delete" />
+                    <f:translate key="{ll}module.purge.button" />
+                </button>
+            </div>
+        </form>
+    </f:if>
+
+    <f:if condition="{forms}">
+        <f:then>
+            <f:for each="{forms}" as="form">
+                <div class="panel panel-default mb-4">
+                    <div class="panel-heading">
+                        <h2 class="panel-title h3">
+                            {form.form_label}
+                            <span class="badge badge-default ms-1">{form.count}</span>
+                        </h2>
+                        <div class="text-body-secondary small">
+                            <code>{form.form_identifier}</code> ·
+                            <f:translate key="{ll}module.latest" />: {form.latest -> f:format.date(format: dateFormat)}
+                        </div>
+                    </div>
+                    <f:render partial="SubmissionModule/Table" arguments="{entries: form.entries, id: id, dateFormat: dateFormat, languages: languages, ll: ll}" />
+                    <f:if condition="{form.hasMore}">
+                        <div class="panel-footer">
+                            <a href="{f:be.uri(route: 'siteforms_submissions.form', parameters: {id: id, form: form.form_identifier})}">
+                                <f:translate key="{ll}module.showAll" arguments="{0: form.count}" />
+                            </a>
+                        </div>
+                    </f:if>
+                </div>
+            </f:for>
+        </f:then>
+        <f:else>
+            <f:be.infobox state="-1"><f:translate key="{ll}module.message.empty" /></f:be.infobox>
+        </f:else>
+    </f:if>
+</f:section>
+
+</html>

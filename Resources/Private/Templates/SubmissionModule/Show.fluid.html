@@ -1,0 +1,126 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <f:be.pageRenderer includeJavaScriptModules="{0: '@typo3/backend/modal.js'}" />
+    <f:variable name="ll" value="LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:" />
+
+    <h1>{submission.form_label}</h1>
+
+    <div class="panel panel-default mb-4">
+        <div class="panel-heading">
+            <h2 class="panel-title h3"><f:translate key="{ll}module.show.metadata" /></h2>
+        </div>
+        <div class="table-fit mb-0">
+            <table class="table mb-0">
+                <tbody>
+                    <tr>
+                        <th scope="row"><f:translate key="{ll}module.column.date" /></th>
+                        <td>{submission.crdate -> f:format.date(format: dateFormat)}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><f:translate key="{ll}module.show.form" /></th>
+                        <td>{submission.form_label} <code>{submission.form_identifier}</code></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><f:translate key="{ll}module.show.site" /></th>
+                        <td>{siteLabel}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><f:translate key="{ll}module.show.page" /></th>
+                        <td>
+                            <f:if condition="{page}">
+                                <f:then>{page.title} <span class="text-body-secondary">[{page.uid}]</span></f:then>
+                                <f:else><span class="text-body-secondary">[{submission.page_uid}]</span></f:else>
+                            </f:if>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><f:translate key="{ll}module.column.language" /></th>
+                        <td>{languageTitle}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel panel-default mb-4">
+        <div class="panel-heading">
+            <h2 class="panel-title h3"><f:translate key="{ll}module.show.values" /></h2>
+        </div>
+        <f:if condition="{fields}">
+            <f:then>
+                <div class="table-fit mb-0">
+                    <table class="table table-striped mb-0">
+                        <tbody>
+                            <f:for each="{fields}" as="field">
+                                <tr>
+                                    <th scope="row" class="col-4">
+                                        {field.label}
+                                        <div class="text-body-secondary small fw-normal"><code>{field.identifier}</code> · {field.type}</div>
+                                    </th>
+                                    <td>
+                                        <f:if condition="{field.files}">
+                                            <f:then>
+                                                <ul class="list-unstyled mb-0">
+                                                    <f:for each="{field.files}" as="file">
+                                                        <li>
+                                                            <f:if condition="{file.exists} && {file.url}">
+                                                                <f:then>
+                                                                    <a href="{file.url}" target="_blank" rel="noopener">{file.name}</a>
+                                                                </f:then>
+                                                                <f:else>
+                                                                    {file.name}
+                                                                    <f:if condition="!{file.exists}">
+                                                                        <span class="text-body-secondary">(<f:translate key="{ll}module.show.fileMissing" />)</span>
+                                                                    </f:if>
+                                                                </f:else>
+                                                            </f:if>
+                                                            <span class="text-body-secondary">({file.size -> f:format.bytes()})</span>
+                                                        </li>
+                                                    </f:for>
+                                                </ul>
+                                            </f:then>
+                                            <f:else>
+                                                {field.display -> f:format.nl2br()}
+                                            </f:else>
+                                        </f:if>
+                                    </td>
+                                </tr>
+                            </f:for>
+                        </tbody>
+                    </table>
+                </div>
+            </f:then>
+            <f:else>
+                <div class="panel-body"><f:translate key="{ll}module.show.noValues" /></div>
+            </f:else>
+        </f:if>
+    </div>
+
+    <f:if condition="{canModify}">
+        <form method="post" action="{f:be.uri(route: 'siteforms_submissions.delete')}">
+            <input type="hidden" name="id" value="{id}" />
+            <input type="hidden" name="uid" value="{submission.uid}" />
+            <button
+                type="submit"
+                class="btn btn-danger t3js-modal-trigger"
+                data-severity="error"
+                data-title="{f:translate(key: '{ll}module.delete.confirm.title')}"
+                data-bs-content="{f:translate(key: '{ll}module.delete.confirm.message')}"
+                data-button-close-text="{f:translate(key: 'cancel', domain: 'core.common')}"
+                data-button-ok-text="{f:translate(key: 'delete', domain: 'core.common')}"
+            >
+                <core:icon identifier="actions-delete" />
+                <f:translate key="{ll}module.delete.button" />
+            </button>
+        </form>
+    </f:if>
+</f:section>
+
+</html>

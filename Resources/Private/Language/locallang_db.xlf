@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="messages" product-name="siteforms">
+        <header/>
+        <body>
+            <trans-unit id="tx_siteforms_submission" xml:space="preserve">
+                <source>Form submission</source>
+            </trans-unit>
+            <trans-unit id="tx_siteforms_submission.site_identifier" xml:space="preserve">
+                <source>Site</source>
+            </trans-unit>
+            <trans-unit id="tx_siteforms_submission.form_identifier" xml:space="preserve">
+                <source>Form identifier</source>
+            </trans-unit>
+            <trans-unit id="tx_siteforms_submission.form_persistence_identifier" xml:space="preserve">
+                <source>Form definition</source>
+            </trans-unit>
+            <trans-unit id="tx_siteforms_submission.form_label" xml:space="preserve">
+                <source>Form</source>
+            </trans-unit>
+            <trans-unit id="tx_siteforms_submission.page_uid" xml:space="preserve">
+                <source>Page</source>
+            </trans-unit>
+            <trans-unit id="tx_siteforms_submission.language_id" xml:space="preserve">
+                <source>Language</source>
+            </trans-unit>
+            <trans-unit id="tx_siteforms_submission.data" xml:space="preserve">
+                <source>Submitted values (JSON)</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

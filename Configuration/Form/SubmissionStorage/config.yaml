@@ -1,0 +1,40 @@
+name: taketool/siteforms-submission-storage
+label: 'Site forms: store submissions'
+priority: 200
+
+prototypes:
+  standard:
+    formEditor:
+      translationFiles:
+        200: 'EXT:siteforms/Resources/Private/Language/locallang_form.xlf'
+
+    finishersDefinition:
+      SiteformsSubmission:
+        implementationClassName: Taketool\Siteforms\Domain\Finishers\SubmissionStorageFinisher
+        formEditor:
+          iconIdentifier: form-finisher
+          label: formEditor.elements.Form.finisher.SiteformsSubmission.editor.header.label
+          predefinedDefaults:
+            options: {  }
+
+    formElementsDefinition:
+      Form:
+        formEditor:
+          editors:
+            900:
+              selectOptions:
+                900:
+                  value: SiteformsSubmission
+                  label: formEditor.elements.Form.editor.finishers.SiteformsSubmission.label
+          propertyCollections:
+            finishers:
+              900:
+                identifier: SiteformsSubmission
+                editors:
+                  100:
+                    identifier: header
+                    templateName: Inspector-CollectionElementHeaderEditor
+                    label: formEditor.elements.Form.finisher.SiteformsSubmission.editor.header.label
+                  9999:
+                    identifier: removeButton
+                    templateName: Inspector-RemoveElementEditor

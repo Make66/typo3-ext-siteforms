@@ -1,0 +1,50 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <f:variable name="ll" value="LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:" />
+
+    <h1>{formLabel} <span class="badge badge-default">{total}</span></h1>
+    <p class="text-body-secondary">{siteLabel} · <code>{formIdentifier}</code></p>
+
+    <f:if condition="{entries}">
+        <f:then>
+            <div class="panel panel-default">
+                <f:render partial="SubmissionModule/Table" arguments="{entries: entries, id: id, dateFormat: dateFormat, languages: languages, ll: ll}" />
+            </div>
+            <f:if condition="{pagination.count} > 1">
+                <nav aria-label="{f:translate(key: '{ll}module.pagination')}" class="mt-3">
+                    <ul class="pagination">
+                        <f:if condition="{pagination.previous}">
+                            <li class="page-item">
+                                <a class="page-link" href="{f:be.uri(route: 'siteforms_submissions.form', parameters: {id: id, form: formIdentifier, page: pagination.previous})}">
+                                    <f:translate key="{ll}module.pagination.previous" />
+                                </a>
+                            </li>
+                        </f:if>
+                        <li class="page-item active" aria-current="page">
+                            <span class="page-link"><f:translate key="{ll}module.pagination.status" arguments="{0: pagination.current, 1: pagination.count}" /></span>
+                        </li>
+                        <f:if condition="{pagination.next}">
+                            <li class="page-item">
+                                <a class="page-link" href="{f:be.uri(route: 'siteforms_submissions.form', parameters: {id: id, form: formIdentifier, page: pagination.next})}">
+                                    <f:translate key="{ll}module.pagination.next" />
+                                </a>
+                            </li>
+                        </f:if>
+                    </ul>
+                </nav>
+            </f:if>
+        </f:then>
+        <f:else>
+            <f:be.infobox state="-1"><f:translate key="{ll}module.message.empty" /></f:be.infobox>
+        </f:else>
+    </f:if>
+</f:section>
+
+</html>

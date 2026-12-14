@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" product-name="siteforms">
+        <header/>
+        <body>
+            <trans-unit id="mlang_tabs_tab" xml:space="preserve">
+                <source>Form submissions</source>
+                <target>Formular-Einsendungen</target>
+            </trans-unit>
+            <trans-unit id="mlang_labels_tablabel" xml:space="preserve">
+                <source>Stored form submissions of the selected site</source>
+                <target>Gespeicherte Formular-Einsendungen der ausgewählten Website</target>
+            </trans-unit>
+            <trans-unit id="mlang_labels_tabdescr" xml:space="preserve">
+                <source>Lists the form submissions stored by the finisher "Store submission (site)", grouped by form, and deletes old submissions.</source>
+                <target>Listet die vom Finisher „Einsendung speichern (Website)“ gespeicherten Formular-Einsendungen nach Formular gruppiert und löscht alte Einsendungen.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

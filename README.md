@@ -1,7 +1,8 @@
 # Site forms (EXT:siteforms)
 
-Multi-site support for the database storage of the TYPO3 form framework (EXT:form), and
-accessible client-side validation for its frontend forms.
+Multi-site support for the database storage of the TYPO3 form framework (EXT:form),
+accessible client-side validation for its frontend forms, and a per-site archive of form
+submissions with retention cleanup.
 
 In an installation with several sites, each site's forms are stored with that site, get a
 site-specific identifier, and appear only in that site's form plugin. In the frontend, every form
@@ -49,10 +50,13 @@ core.
 - The CLI command **`siteforms:assign`** moves existing forms, for example from pid 0, to a site.
 - **Client-side validation** in the frontend, with the server's error messages, an error summary
   and WCAG 2.2 AA in mind. See "Client-side validation".
+- A finisher **"Store submission (site)"** that stores each submission as JSON on the site root page,
+  a backend module **"Form submissions"** to browse them per site, and deletion after 30, 60 or
+  90 days, by button or by the scheduler (`siteforms:cleanup`). See "Storing submissions".
 - Labels in English and German.
 
-There is no site set and no database table of its own. The only configuration is the
-client-side validation switch, see "Switching it off".
+There is no site set. The only table of its own is `tx_siteforms_submission`. The only
+configuration is the client-side validation switch, see "Switching it off".
 
 ## Installation
 
@@ -61,6 +65,8 @@ composer require taketool/siteforms
 vendor/bin/typo3 extension:setup -e siteforms
 vendor/bin/typo3 cache:flush
 ```
+
+`extension:setup` also creates the table `tx_siteforms_submission`.
 
 Then move forms that already exist on pid 0 to their sites (see "Moving existing forms").
 Until you do, they keep working in the frontend, but they are no longer offered in any form
@@ -271,6 +277,128 @@ root path key above 100 and should take over the changes listed above.
   $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['form']['disabledSets'][] = 'taketool/siteforms-client-validation';
   ```
 
+## Storing submissions
+
+### Why
+
+EXT:form sends submissions by e-mail. Core's `SaveToDatabase` finisher can write to a table, but it
+needs a table per form and a field mapping, it is configured in YAML only, and nothing in core
+shows or deletes those records. Mails get lost, and editors can't see later what was sent.
+Personal data also must not be kept forever.
+
+### The finisher
+
+The form configuration set `Configuration/Form/SubmissionStorage/` (`taketool/siteforms-submission-storage`,
+priority 200) adds the finisher **"Store submission (site)"** (`SiteformsSubmission`) to the form
+editor. It has no options. Add it to a form like any other finisher, usually before
+"Confirmation" or "Redirect".
+
+`Classes/Domain/Finishers/SubmissionStorageFinisher.php` writes one row per submission to
+`tx_siteforms_submission`:
+
+| Column | Content |
+|---|---|
+| `pid` | Root page of the site the form was submitted on (the frontend request's site), like the site's form definitions |
+| `crdate` | Submission time |
+| `site_identifier` | Site identifier |
+| `form_identifier` | Form identifier. The form plugin renders forms as `<identifier>-<content element uid>`; the suffix is removed, so submissions of one form are grouped together on every page. |
+| `form_persistence_identifier` | uid of the database form, or the `EXT:…` path of a YAML form |
+| `form_label` | Form label in the page language |
+| `page_uid` | Page the form was submitted on |
+| `language_id` | Site language id |
+| `data` | JSON snapshot of the submitted values (see below) |
+
+Outside a site the finisher fails with EXT:form's finisher error message, and the error is logged.
+
+### The JSON snapshot
+
+```json
+{
+  "version": 1,
+  "fields": [
+    {"identifier": "topic", "label": "Topic", "type": "SingleSelect", "value": "b", "display": "Option B"},
+    {"identifier": "attachment", "label": "Attachment", "type": "FileUpload", "value": null, "display": "cv.pdf",
+     "files": [{"uid": 12, "name": "cv.pdf", "size": 1234, "mime": "application/pdf"}]}
+  ]
+}
+```
+
+- Every enabled field of every enabled form page, in form order, with **label and type at the time
+  of submission**. The detail view needs nothing from the form definition, so it keeps working when
+  the form is changed or deleted.
+- `value` is the raw value (strings, arrays for multi-value fields, dates as ISO 8601).
+  `display` is what EXT:form shows in mails: option labels instead of keys, formatted dates,
+  file names. Core's `FormValueResolver` computes it.
+- **Not stored:** Honeypot, Password, AdvancedPassword, StaticText and ContentElement, and
+  containers (Page, Fieldset, GridRow, GridColumn), which have no value of their own.
+- **Uploads** (FileUpload, ImageUpload) are stored as FAL file uid, name, size and MIME type. The
+  file stays where EXT:form put it (`…/form_<hash>/`). Deleting a submission deletes its files, see
+  below.
+
+### Table and permissions
+
+`Configuration/TCA/tx_siteforms_submission.php`:
+- `readOnly` and `hideTable`: records are written by the finisher and handled in the module only.
+  They don't show up in the list module.
+- No `delete` field: deletions are final.
+- `security.ignorePageTypeRestriction`: like the form definitions, the records live on the root page.
+
+Editors need the table in their backend group: "Tables (listing)" to see submissions, "Tables
+(modify)" to delete them. They also need the site root page in their web mount. Admins can always
+do both.
+
+## Submissions module
+
+"Form submissions" (`siteforms_submissions`) sits in the "Content" group, after "Forms". The icon is the
+forms icon on the extension's red. The module has the page tree. The selected page's site decides
+which submissions are shown. Pages outside any site show a hint.
+
+- **Overview:** one panel per form, **the form with the most recent submission first**. Each panel
+  shows the number of submissions, the date of the latest one, and its 20 most recent submissions,
+  newest first, with date, the first three filled values and the language. "Show all" opens a paged
+  list (50 per page) of that form.
+- **Detail view:** date, form, site, page and language, then every stored field with label,
+  identifier, type and display value. Line breaks are kept, HTML is escaped. Files are linked if
+  they still exist, otherwise marked "file no longer available".
+- **Delete one submission** (detail view), for example for a GDPR deletion request.
+- **Delete old submissions** (overview): choose 30, 60 or 90 days. After a confirmation, every
+  submission of the current site older than that is deleted, with its files.
+
+Delete actions are POST requests with the backend's CSRF token. A submission of another site is
+neither shown nor deleted. A user without modify permission who tries to delete gets an error message,
+and the attempt is logged as a warning.
+
+## Retention cleanup: `siteforms:cleanup`
+
+```bash
+vendor/bin/typo3 siteforms:cleanup --days=90                       # all sites
+vendor/bin/typo3 siteforms:cleanup --days=30 --sites=site-a,site-b # some sites
+vendor/bin/typo3 siteforms:cleanup --days=60 --dry-run             # only count
+```
+
+- `--days` is required and must be 30, 60 or 90, the same choices as in the module.
+- `--sites` takes site identifiers, comma-separated. Without it, every site is cleaned. An unknown
+  identifier is an error, so a typo in a scheduler task fails instead of silently doing nothing.
+- The output lists deleted submissions and files per site.
+
+**Scheduler:** the command is schedulable. In the Scheduler module, create a task "Execute console
+commands", choose `siteforms:cleanup` and set `days` and `sites`. Different retention periods for
+different sites need one task per group of sites. The extension doesn't require EXT:scheduler;
+without it, run the command from cron.
+
+### Deleting files
+
+`Classes/Service/SubmissionCleanupService.php` is used by the module and by the command:
+
+- "Older than N days" counts from today's midnight, so a daily task deletes whole days.
+- For each deleted submission, the uploaded files listed in its JSON are deleted through FAL.
+- A file still used by a `sys_file_reference` (for example, an editor put it on a page) is kept.
+  This is logged as info.
+- After a file is deleted, its folder is removed if it is empty and was created by EXT:form
+  (`form_<hash>`), as core's `DeleteUploads` finisher does.
+- A file that can't be deleted is logged as a warning and counted as failed. The submission is still
+  deleted, because the personal data in the JSON must not stay just because a file is locked.
+
 ## Limitations
 
 - Only the **database** storage is site-aware. YAML forms in extensions or file mounts are shared
@@ -278,8 +406,12 @@ root path key above 100 and should take over the changes listed above.
 - If two sites share the same root page, the first one found owns that storage location.
 - Client-side validation covers the validators listed in "Validator mapping". Custom validators
   are checked on the server only.
+- Stored submissions follow the site, not the page: an editor with the site root in their web
+  mount sees all submissions of that site.
+- Retention is limited to 30, 60 or 90 days.
 - The extension builds on core classes marked `@internal` (`DatabaseStorageAdapter`,
-  `FormDefinitionRepository`, `DatabasePermissionChecker`, `TranslationService`). Check them after
+  `FormDefinitionRepository`, `DatabasePermissionChecker`, `TranslationService`,
+  `FormValueResolver`). Check them after
   TYPO3 updates.
 
 ## License

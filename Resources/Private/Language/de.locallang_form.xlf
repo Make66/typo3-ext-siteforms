@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" product-name="siteforms">
+        <header/>
+        <body>
+            <trans-unit id="formEditor.elements.Form.editor.finishers.SiteformsSubmission.label" xml:space="preserve">
+                <source>Store submission (site)</source>
+                <target>Einsendung speichern (Website)</target>
+            </trans-unit>
+            <trans-unit id="formEditor.elements.Form.finisher.SiteformsSubmission.editor.header.label" xml:space="preserve">
+                <source>Store submission on the site root page</source>
+                <target>Einsendung auf der Startseite der Website speichern</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

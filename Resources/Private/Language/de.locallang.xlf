@@ -27,6 +27,146 @@
                 <source>Fields marked with * are required.</source>
                 <target>Mit * markierte Felder sind Pflichtfelder.</target>
             </trans-unit>
+            <trans-unit id="module.title" xml:space="preserve">
+                <source>Form submissions</source>
+                <target>Formular-Einsendungen</target>
+            </trans-unit>
+            <trans-unit id="module.message.noSite" xml:space="preserve">
+                <source>Select a page of a site in the page tree to see its form submissions.</source>
+                <target>Wählen Sie im Seitenbaum eine Seite einer Website aus, um deren Formular-Einsendungen zu sehen.</target>
+            </trans-unit>
+            <trans-unit id="module.message.noAccess" xml:space="preserve">
+                <source>You don't have access to the form submissions of this site. Access needs the site's root page in your web mounts and read permission for the table "Form submissions".</source>
+                <target>Sie haben keinen Zugriff auf die Formular-Einsendungen dieser Website. Dafür muss die Startseite der Website in Ihren Web-Mounts liegen und Sie benötigen Leserechte für die Tabelle „Formular-Einsendungen“.</target>
+            </trans-unit>
+            <trans-unit id="module.message.empty" xml:space="preserve">
+                <source>No form submissions are stored for this site. Submissions are stored by forms with the finisher "Store submission (site)".</source>
+                <target>Für diese Website sind keine Formular-Einsendungen gespeichert. Einsendungen speichern Formulare mit dem Finisher „Einsendung speichern (Website)“.</target>
+            </trans-unit>
+            <trans-unit id="module.message.notFound" xml:space="preserve">
+                <source>This submission doesn't exist (anymore) or belongs to another site.</source>
+                <target>Diese Einsendung existiert nicht (mehr) oder gehört zu einer anderen Website.</target>
+            </trans-unit>
+            <trans-unit id="module.latest" xml:space="preserve">
+                <source>Latest submission</source>
+                <target>Letzte Einsendung</target>
+            </trans-unit>
+            <trans-unit id="module.showAll" xml:space="preserve">
+                <source>Show all %d submissions</source>
+                <target>Alle %d Einsendungen anzeigen</target>
+            </trans-unit>
+            <trans-unit id="module.column.date" xml:space="preserve">
+                <source>Submitted</source>
+                <target>Eingegangen</target>
+            </trans-unit>
+            <trans-unit id="module.column.preview" xml:space="preserve">
+                <source>Values</source>
+                <target>Werte</target>
+            </trans-unit>
+            <trans-unit id="module.column.language" xml:space="preserve">
+                <source>Language</source>
+                <target>Sprache</target>
+            </trans-unit>
+            <trans-unit id="module.column.actions" xml:space="preserve">
+                <source>Actions</source>
+                <target>Aktionen</target>
+            </trans-unit>
+            <trans-unit id="module.action.show" xml:space="preserve">
+                <source>Show submission</source>
+                <target>Einsendung anzeigen</target>
+            </trans-unit>
+            <trans-unit id="module.pagination" xml:space="preserve">
+                <source>Pages</source>
+                <target>Seiten</target>
+            </trans-unit>
+            <trans-unit id="module.pagination.previous" xml:space="preserve">
+                <source>Previous</source>
+                <target>Zurück</target>
+            </trans-unit>
+            <trans-unit id="module.pagination.next" xml:space="preserve">
+                <source>Next</source>
+                <target>Weiter</target>
+            </trans-unit>
+            <trans-unit id="module.pagination.status" xml:space="preserve">
+                <source>Page %1$d of %2$d</source>
+                <target>Seite %1$d von %2$d</target>
+            </trans-unit>
+            <trans-unit id="module.show.metadata" xml:space="preserve">
+                <source>Submission</source>
+                <target>Einsendung</target>
+            </trans-unit>
+            <trans-unit id="module.show.form" xml:space="preserve">
+                <source>Form</source>
+                <target>Formular</target>
+            </trans-unit>
+            <trans-unit id="module.show.site" xml:space="preserve">
+                <source>Site</source>
+                <target>Website</target>
+            </trans-unit>
+            <trans-unit id="module.show.page" xml:space="preserve">
+                <source>Page</source>
+                <target>Seite</target>
+            </trans-unit>
+            <trans-unit id="module.show.values" xml:space="preserve">
+                <source>Submitted values</source>
+                <target>Übermittelte Werte</target>
+            </trans-unit>
+            <trans-unit id="module.show.noValues" xml:space="preserve">
+                <source>This submission contains no stored values.</source>
+                <target>Diese Einsendung enthält keine gespeicherten Werte.</target>
+            </trans-unit>
+            <trans-unit id="module.show.fileMissing" xml:space="preserve">
+                <source>file no longer available</source>
+                <target>Datei nicht mehr vorhanden</target>
+            </trans-unit>
+            <trans-unit id="module.purge.label" xml:space="preserve">
+                <source>Delete submissions of this site</source>
+                <target>Einsendungen dieser Website löschen</target>
+            </trans-unit>
+            <trans-unit id="module.purge.days" xml:space="preserve">
+                <source>older than %d days</source>
+                <target>älter als %d Tage</target>
+            </trans-unit>
+            <trans-unit id="module.purge.button" xml:space="preserve">
+                <source>Delete old submissions</source>
+                <target>Alte Einsendungen löschen</target>
+            </trans-unit>
+            <trans-unit id="module.purge.confirm.title" xml:space="preserve">
+                <source>Delete old submissions?</source>
+                <target>Alte Einsendungen löschen?</target>
+            </trans-unit>
+            <trans-unit id="module.purge.confirm.message" xml:space="preserve">
+                <source>All submissions of %s older than the selected number of days, and their uploaded files, will be deleted permanently.</source>
+                <target>Alle Einsendungen von %s, die älter als die gewählte Anzahl Tage sind, und ihre hochgeladenen Dateien werden endgültig gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="module.delete.button" xml:space="preserve">
+                <source>Delete submission</source>
+                <target>Einsendung löschen</target>
+            </trans-unit>
+            <trans-unit id="module.delete.confirm.title" xml:space="preserve">
+                <source>Delete this submission?</source>
+                <target>Diese Einsendung löschen?</target>
+            </trans-unit>
+            <trans-unit id="module.delete.confirm.message" xml:space="preserve">
+                <source>The submission and its uploaded files will be deleted permanently.</source>
+                <target>Die Einsendung und ihre hochgeladenen Dateien werden endgültig gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="module.flash.deleted" xml:space="preserve">
+                <source>%1$d submission(s) and %2$d uploaded file(s) deleted.</source>
+                <target>%1$d Einsendung(en) und %2$d hochgeladene Datei(en) gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="module.flash.purged" xml:space="preserve">
+                <source>%1$d submission(s) older than %3$d days and %2$d uploaded file(s) deleted.</source>
+                <target>%1$d Einsendung(en) älter als %3$d Tage und %2$d hochgeladene Datei(en) gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="module.flash.filesFailed" xml:space="preserve">
+                <source>%d uploaded file(s) could not be deleted. Details are in the TYPO3 log.</source>
+                <target>%d hochgeladene Datei(en) konnten nicht gelöscht werden. Details stehen im TYPO3-Log.</target>
+            </trans-unit>
+            <trans-unit id="module.flash.denied" xml:space="preserve">
+                <source>You aren't allowed to delete form submissions of this site.</source>
+                <target>Sie dürfen Formular-Einsendungen dieser Website nicht löschen.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

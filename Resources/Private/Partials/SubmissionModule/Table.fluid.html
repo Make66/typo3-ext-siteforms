@@ -1,0 +1,42 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<div class="table-fit mb-0">
+    <table class="table table-striped table-hover mb-0">
+        <thead>
+            <tr>
+                <th scope="col"><f:translate key="{ll}module.column.date" /></th>
+                <th scope="col"><f:translate key="{ll}module.column.preview" /></th>
+                <th scope="col"><f:translate key="{ll}module.column.language" /></th>
+                <th scope="col"><span class="visually-hidden"><f:translate key="{ll}module.column.actions" /></span></th>
+            </tr>
+        </thead>
+        <tbody>
+            <f:for each="{entries}" as="entry">
+                <tr>
+                    <td class="text-nowrap">{entry.crdate -> f:format.date(format: dateFormat)}</td>
+                    <td>
+                        <f:for each="{entry.preview}" as="field" iteration="i">
+                            <span class="text-body-secondary">{field.label}:</span> {field.display -> f:format.crop(maxCharacters: 60)}<f:if condition="{i.isLast}"><f:else><br /></f:else></f:if>
+                        </f:for>
+                    </td>
+                    <td>
+                        <f:variable name="languageId" value="{entry.language_id}" />
+                        {languages.{languageId}}
+                    </td>
+                    <td class="col-control">
+                        <a class="btn btn-default" href="{f:be.uri(route: 'siteforms_submissions.show', parameters: {id: id, uid: entry.uid})}"
+                           title="{f:translate(key: '{ll}module.action.show')}">
+                            <core:icon identifier="actions-eye" />
+                            <span class="visually-hidden"><f:translate key="{ll}module.action.show" /></span>
+                        </a>
+                    </td>
+                </tr>
+            </f:for>
+        </tbody>
+    </table>
+</div>
+
+</html>

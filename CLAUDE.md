@@ -13,6 +13,12 @@ It also adds accessible client-side validation to EXT:form frontend forms (form 
 `ClientRulesViewHelper`, `Resources/Public/JavaScript/form-validation.js`). Messages must stay
 identical to the server's, and the server stays authoritative.
 
+It also stores submissions: finisher `SiteformsSubmission` (form configuration set
+`Configuration/Form/SubmissionStorage/`) writes a JSON snapshot to `tx_siteforms_submission` on the
+site root page. The backend module `siteforms_submissions` lists them per site. Submissions and
+their uploaded files are deleted by the module (30/60/90 days) and by `siteforms:cleanup`. Both go
+through `SubmissionCleanupService`.
+
 This is a public extension (TER). Keep code, labels and README free of installation- or
 customer-specific details such as site names, page uids or domains.
 
@@ -21,5 +27,5 @@ anything, and keep explanations there rather than in code comments. Every label 
 (`locallang.xlf`) and German (`de.locallang.xlf`).
 
 Core classes used here (`DatabaseStorageAdapter`, `FormDefinitionRepository`,
-`DatabasePermissionChecker`, `TranslationService`) are `@internal`. The partials are copies of
+`DatabasePermissionChecker`, `TranslationService`, `FormValueResolver`) are `@internal`. The partials are copies of
 core's EXT:form partials. After a TYPO3 update, check them first.

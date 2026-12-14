@@ -6,6 +6,8 @@ services:
 
   Taketool\Siteforms\:
     resource: '../Classes/*'
+    exclude:
+      - '../Classes/Service/CleanupResult.php'
 
   # Replaces the core database storage adapter; see README.md
   Taketool\Siteforms\Storage\SiteAwareDatabaseStorageAdapter:

@@ -21,6 +21,111 @@
             <trans-unit id="clientValidation.requiredNote" xml:space="preserve">
                 <source>Fields marked with * are required.</source>
             </trans-unit>
+            <trans-unit id="module.title" xml:space="preserve">
+                <source>Form submissions</source>
+            </trans-unit>
+            <trans-unit id="module.message.noSite" xml:space="preserve">
+                <source>Select a page of a site in the page tree to see its form submissions.</source>
+            </trans-unit>
+            <trans-unit id="module.message.noAccess" xml:space="preserve">
+                <source>You don't have access to the form submissions of this site. Access needs the site's root page in your web mounts and read permission for the table "Form submissions".</source>
+            </trans-unit>
+            <trans-unit id="module.message.empty" xml:space="preserve">
+                <source>No form submissions are stored for this site. Submissions are stored by forms with the finisher "Store submission (site)".</source>
+            </trans-unit>
+            <trans-unit id="module.message.notFound" xml:space="preserve">
+                <source>This submission doesn't exist (anymore) or belongs to another site.</source>
+            </trans-unit>
+            <trans-unit id="module.latest" xml:space="preserve">
+                <source>Latest submission</source>
+            </trans-unit>
+            <trans-unit id="module.showAll" xml:space="preserve">
+                <source>Show all %d submissions</source>
+            </trans-unit>
+            <trans-unit id="module.column.date" xml:space="preserve">
+                <source>Submitted</source>
+            </trans-unit>
+            <trans-unit id="module.column.preview" xml:space="preserve">
+                <source>Values</source>
+            </trans-unit>
+            <trans-unit id="module.column.language" xml:space="preserve">
+                <source>Language</source>
+            </trans-unit>
+            <trans-unit id="module.column.actions" xml:space="preserve">
+                <source>Actions</source>
+            </trans-unit>
+            <trans-unit id="module.action.show" xml:space="preserve">
+                <source>Show submission</source>
+            </trans-unit>
+            <trans-unit id="module.pagination" xml:space="preserve">
+                <source>Pages</source>
+            </trans-unit>
+            <trans-unit id="module.pagination.previous" xml:space="preserve">
+                <source>Previous</source>
+            </trans-unit>
+            <trans-unit id="module.pagination.next" xml:space="preserve">
+                <source>Next</source>
+            </trans-unit>
+            <trans-unit id="module.pagination.status" xml:space="preserve">
+                <source>Page %1$d of %2$d</source>
+            </trans-unit>
+            <trans-unit id="module.show.metadata" xml:space="preserve">
+                <source>Submission</source>
+            </trans-unit>
+            <trans-unit id="module.show.form" xml:space="preserve">
+                <source>Form</source>
+            </trans-unit>
+            <trans-unit id="module.show.site" xml:space="preserve">
+                <source>Site</source>
+            </trans-unit>
+            <trans-unit id="module.show.page" xml:space="preserve">
+                <source>Page</source>
+            </trans-unit>
+            <trans-unit id="module.show.values" xml:space="preserve">
+                <source>Submitted values</source>
+            </trans-unit>
+            <trans-unit id="module.show.noValues" xml:space="preserve">
+                <source>This submission contains no stored values.</source>
+            </trans-unit>
+            <trans-unit id="module.show.fileMissing" xml:space="preserve">
+                <source>file no longer available</source>
+            </trans-unit>
+            <trans-unit id="module.purge.label" xml:space="preserve">
+                <source>Delete submissions of this site</source>
+            </trans-unit>
+            <trans-unit id="module.purge.days" xml:space="preserve">
+                <source>older than %d days</source>
+            </trans-unit>
+            <trans-unit id="module.purge.button" xml:space="preserve">
+                <source>Delete old submissions</source>
+            </trans-unit>
+            <trans-unit id="module.purge.confirm.title" xml:space="preserve">
+                <source>Delete old submissions?</source>
+            </trans-unit>
+            <trans-unit id="module.purge.confirm.message" xml:space="preserve">
+                <source>All submissions of %s older than the selected number of days, and their uploaded files, will be deleted permanently.</source>
+            </trans-unit>
+            <trans-unit id="module.delete.button" xml:space="preserve">
+                <source>Delete submission</source>
+            </trans-unit>
+            <trans-unit id="module.delete.confirm.title" xml:space="preserve">
+                <source>Delete this submission?</source>
+            </trans-unit>
+            <trans-unit id="module.delete.confirm.message" xml:space="preserve">
+                <source>The submission and its uploaded files will be deleted permanently.</source>
+            </trans-unit>
+            <trans-unit id="module.flash.deleted" xml:space="preserve">
+                <source>%1$d submission(s) and %2$d uploaded file(s) deleted.</source>
+            </trans-unit>
+            <trans-unit id="module.flash.purged" xml:space="preserve">
+                <source>%1$d submission(s) older than %3$d days and %2$d uploaded file(s) deleted.</source>
+            </trans-unit>
+            <trans-unit id="module.flash.filesFailed" xml:space="preserve">
+                <source>%d uploaded file(s) could not be deleted. Details are in the TYPO3 log.</source>
+            </trans-unit>
+            <trans-unit id="module.flash.denied" xml:space="preserve">
+                <source>You aren't allowed to delete form submissions of this site.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>
