@@ -1,0 +1,14 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Taketool\Siteforms\:
+    resource: '../Classes/*'
+
+  # Replaces the core database storage adapter; see README.md
+  Taketool\Siteforms\Storage\SiteAwareDatabaseStorageAdapter:
+    decorates: TYPO3\CMS\Form\Storage\DatabaseStorageAdapter
+    arguments:
+      $inner: '@.inner'

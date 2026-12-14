@@ -1,0 +1,35 @@
+{
+    "name": "taketool/siteforms",
+    "description": "Stores EXT:form database forms on the root page of their site, prefixes form identifiers with the site identifier and shows only the current site's forms in the form plugin",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Martin Keller",
+            "email": "martin.keller@taketool.de"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-form": "^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Taketool\\Siteforms\\": "Classes/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "siteforms"
+        }
+    }
+}

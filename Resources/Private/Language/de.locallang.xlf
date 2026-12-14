@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" product-name="siteforms">
+        <header/>
+        <body>
+            <trans-unit id="storage.site" xml:space="preserve">
+                <source>Database – %s</source>
+                <target>Datenbank – %s</target>
+            </trans-unit>
+            <trans-unit id="storage.global" xml:space="preserve">
+                <source>Database – all sites</source>
+                <target>Datenbank – alle Websites</target>
+            </trans-unit>
+            <trans-unit id="picker.otherSite" xml:space="preserve">
+                <source>(other site)</source>
+                <target>(andere Website)</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
