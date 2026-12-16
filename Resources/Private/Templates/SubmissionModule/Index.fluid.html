@@ -7,7 +7,9 @@
 <f:layout name="Module" />
 
 <f:section name="Content">
-    <f:be.pageRenderer includeJavaScriptModules="{0: '@typo3/backend/modal.js'}" />
+    <f:asset.module identifier="@typo3/backend/modal.js" />
+    <f:asset.module identifier="@typo3/backend/multi-record-selection.js" />
+    <f:asset.module identifier="@taketool/siteforms/backend/submission-selection.js" />
     <f:variable name="ll" value="LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:" />
 
     <h1><f:translate key="{ll}module.title" /> – {siteLabel}</h1>
@@ -42,7 +44,7 @@
 
     <f:if condition="{forms}">
         <f:then>
-            <f:for each="{forms}" as="form">
+            <f:for each="{forms}" as="form" iteration="group">
                 <div class="panel panel-default mb-4">
                     <div class="panel-heading">
                         <h2 class="panel-title h3">
@@ -54,7 +56,7 @@
                             <f:translate key="{ll}module.latest" />: {form.latest -> f:format.date(format: dateFormat)}
                         </div>
                     </div>
-                    <f:render partial="SubmissionModule/Table" arguments="{entries: form.entries, id: id, dateFormat: dateFormat, languages: languages, ll: ll}" />
+                    <f:render partial="SubmissionModule/Table" arguments="{entries: form.entries, id: id, dateFormat: dateFormat, languages: languages, ll: ll, formIdentifier: form.form_identifier, groupIndex: group.index, actions: form.actions}" />
                     <f:if condition="{form.hasMore}">
                         <div class="panel-footer">
                             <a href="{f:be.uri(route: 'siteforms_submissions.form', parameters: {id: id, form: form.form_identifier})}">

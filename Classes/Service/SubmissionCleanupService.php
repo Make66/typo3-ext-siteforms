@@ -56,6 +56,16 @@ final readonly class SubmissionCleanupService
     }
 
     /**
+     * Deletes already loaded submissions (rows with decoded "data") and their uploaded files.
+     *
+     * @param list<array<string, mixed>> $submissions
+     */
+    public function deleteRows(array $submissions): CleanupResult
+    {
+        return $this->deleteSubmissions($submissions, false);
+    }
+
+    /**
      * @param list<array<string, mixed>> $submissions rows with decoded "data"
      */
     private function deleteSubmissions(array $submissions, bool $dryRun): CleanupResult

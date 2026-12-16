@@ -67,14 +67,6 @@
                 <source>Language</source>
                 <target>Sprache</target>
             </trans-unit>
-            <trans-unit id="module.column.actions" xml:space="preserve">
-                <source>Actions</source>
-                <target>Aktionen</target>
-            </trans-unit>
-            <trans-unit id="module.action.show" xml:space="preserve">
-                <source>Show submission</source>
-                <target>Einsendung anzeigen</target>
-            </trans-unit>
             <trans-unit id="module.pagination" xml:space="preserve">
                 <source>Pages</source>
                 <target>Seiten</target>
@@ -166,6 +158,46 @@
             <trans-unit id="module.flash.denied" xml:space="preserve">
                 <source>You aren't allowed to delete form submissions of this site.</source>
                 <target>Sie dürfen Formular-Einsendungen dieser Website nicht löschen.</target>
+            </trans-unit>
+            <trans-unit id="module.action.exportAll" xml:space="preserve">
+                <source>CSV download</source>
+                <target>CSV herunterladen</target>
+            </trans-unit>
+            <trans-unit id="module.action.exportSelected" xml:space="preserve">
+                <source>Export selected (CSV)</source>
+                <target>Auswahl exportieren (CSV)</target>
+            </trans-unit>
+            <trans-unit id="module.action.deleteSelected" xml:space="preserve">
+                <source>Delete selected</source>
+                <target>Auswahl löschen</target>
+            </trans-unit>
+            <trans-unit id="module.select.entry" xml:space="preserve">
+                <source>Select submission from %s</source>
+                <target>Einsendung vom %s auswählen</target>
+            </trans-unit>
+            <trans-unit id="module.deleteSelected.confirm.title" xml:space="preserve">
+                <source>Delete selected submissions?</source>
+                <target>Ausgewählte Einsendungen löschen?</target>
+            </trans-unit>
+            <trans-unit id="module.deleteSelected.confirm.message" xml:space="preserve">
+                <source>%d submission(s) and their uploaded files will be deleted permanently.</source>
+                <target>%d Einsendung(en) und die hochgeladenen Dateien werden endgültig gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="module.flash.noneSelected" xml:space="preserve">
+                <source>No submissions selected.</source>
+                <target>Keine Einsendungen ausgewählt.</target>
+            </trans-unit>
+            <trans-unit id="module.export.column.date" xml:space="preserve">
+                <source>Date</source>
+                <target>Datum</target>
+            </trans-unit>
+            <trans-unit id="module.export.column.language" xml:space="preserve">
+                <source>Language</source>
+                <target>Sprache</target>
+            </trans-unit>
+            <trans-unit id="module.export.column.page" xml:space="preserve">
+                <source>Page ID</source>
+                <target>Seiten-ID</target>
             </trans-unit>
         </body>
     </file>

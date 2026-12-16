@@ -362,6 +362,25 @@ which submissions are shown. Pages outside any site show a hint.
   shows the number of submissions, the date of the latest one, and its 20 most recent submissions,
   newest first, with date, the first three filled values and the language. "Show all" opens a paged
   list (50 per page) of that form.
+- **Rows:** the first column holds the selection checkbox. Every other cell (date, values, language)
+  links to the detail view.
+- **Selection:** each form panel (and the paged list) has its own selection, built on the core's
+  multi-record selection (`@typo3/backend/multi-record-selection.js`), the same one the "List"
+  and "Redirects" modules use: check all, check none, toggle, row click and shift-click ranges. Once
+  something is checked, a "Selection" bar offers **Export selected (CSV)** and **Delete selected**.
+  The core's own delete action isn't used, because it deletes through DataHandler and would leave the
+  uploaded files behind. Delete selected asks for confirmation and removes the submissions with
+  their files, exactly like the other delete actions.
+- **CSV download:** each form panel has a "CSV download" button for all submissions of that form;
+  "Export selected" downloads only the checked ones. Columns: date, language, page ID, then one column
+  per form field. The field columns are the union of all exported submissions in order of first
+  appearance, so values of fields that were later removed from the form aren't lost; the header is
+  the field's label in the newest submission. Cells hold the display value (option labels instead of
+  keys), uploads the file names. The file is UTF-8 with BOM and `;` as separator, so spreadsheet
+  programs with a German locale open it directly. Values starting with `=`, `+`, `-`, `@`, tab or
+  carriage return get a leading `'` so spreadsheets don't run them as formulas (CSV injection).
+  Every export is logged (info) with user, site, form, count and whether it was a selection, as
+  exports contain personal data.
 - **Detail view:** date, form, site, page and language, then every stored field with label,
   identifier, type and display value. Line breaks are kept, HTML is escaped. Files are linked if
   they still exist, otherwise marked "file no longer available".
@@ -369,8 +388,11 @@ which submissions are shown. Pages outside any site show a hint.
 - **Delete old submissions** (overview): choose 30, 60 or 90 days. After a confirmation, every
   submission of the current site older than that is deleted, with its files.
 
-Delete actions are POST requests with the backend's CSRF token. A submission of another site is
-neither shown nor deleted. A user without modify permission who tries to delete gets an error message,
+Delete actions and the export of a selection are POST requests with the backend's CSRF token.
+Viewing and exporting need read access (`tables_select`), deleting needs modify access
+(`tables_modify`) on `tx_siteforms_submission`. A selection is checked on the server: if one of the
+posted submissions doesn't belong to the current site and form, nothing is exported or deleted and
+the attempt is logged as a warning. A submission of another site is neither shown nor deleted. A user without modify permission who tries to delete gets an error message,
 and the attempt is logged as a warning.
 
 ## Retention cleanup: `siteforms:cleanup`

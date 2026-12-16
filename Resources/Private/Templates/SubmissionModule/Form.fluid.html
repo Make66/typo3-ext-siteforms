@@ -7,6 +7,9 @@
 <f:layout name="Module" />
 
 <f:section name="Content">
+    <f:asset.module identifier="@typo3/backend/modal.js" />
+    <f:asset.module identifier="@typo3/backend/multi-record-selection.js" />
+    <f:asset.module identifier="@taketool/siteforms/backend/submission-selection.js" />
     <f:variable name="ll" value="LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:" />
 
     <h1>{formLabel} <span class="badge badge-default">{total}</span></h1>
@@ -15,7 +18,7 @@
     <f:if condition="{entries}">
         <f:then>
             <div class="panel panel-default">
-                <f:render partial="SubmissionModule/Table" arguments="{entries: entries, id: id, dateFormat: dateFormat, languages: languages, ll: ll}" />
+                <f:render partial="SubmissionModule/Table" arguments="{entries: entries, id: id, dateFormat: dateFormat, languages: languages, ll: ll, formIdentifier: formIdentifier, groupIndex: 0, actions: actions}" />
             </div>
             <f:if condition="{pagination.count} > 1">
                 <nav aria-label="{f:translate(key: '{ll}module.pagination')}" class="mt-3">

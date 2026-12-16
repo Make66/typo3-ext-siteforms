@@ -112,6 +112,32 @@ final readonly class SubmissionRepository
         return array_map($this->decode(...), $queryBuilder->executeQuery()->fetchAllAssociative());
     }
 
+    /**
+     * Returns the submissions among $uids that belong to the given site root page and form.
+     *
+     * @param array<int> $uids
+     * @return list<array<string, mixed>> newest first, with "data" decoded
+     */
+    public function findByUidsOfForm(int $pid, string $formIdentifier, array $uids): array
+    {
+        $rows = [];
+        foreach (array_chunk(array_values($uids), 500) as $chunk) {
+            $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);
+            $rows = array_merge($rows, $queryBuilder
+                ->select('*')
+                ->from(self::TABLE)
+                ->where(
+                    $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pid, ParameterType::INTEGER)),
+                    $queryBuilder->expr()->eq('form_identifier', $queryBuilder->createNamedParameter($formIdentifier)),
+                    $queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($chunk, ArrayParameterType::INTEGER))
+                )
+                ->executeQuery()
+                ->fetchAllAssociative());
+        }
+        usort($rows, static fn(array $a, array $b): int => [(int)$b['crdate'], (int)$b['uid']] <=> [(int)$a['crdate'], (int)$a['uid']]);
+        return array_map($this->decode(...), $rows);
+    }
+
     public function countByForm(int $pid, string $formIdentifier): int
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);

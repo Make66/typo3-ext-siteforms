@@ -24,6 +24,14 @@ return [
             'show' => [
                 'target' => SubmissionModuleController::class . '::showAction',
             ],
+            'export' => [
+                'target' => SubmissionModuleController::class . '::exportAction',
+                'methods' => ['GET', 'POST'],
+            ],
+            'deleteSelected' => [
+                'target' => SubmissionModuleController::class . '::deleteSelectedAction',
+                'methods' => ['POST'],
+            ],
             'delete' => [
                 'target' => SubmissionModuleController::class . '::deleteAction',
                 'methods' => ['POST'],
