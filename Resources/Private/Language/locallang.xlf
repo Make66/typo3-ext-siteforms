@@ -174,6 +174,12 @@
             <trans-unit id="widget.latestSubmissions.showAll" xml:space="preserve">
                 <source>Show all submissions</source>
             </trans-unit>
+            <trans-unit id="extconf.enforceSender" xml:space="preserve">
+                <source>Send form mails from the default sender address: replace any other sender of EmailToSender/EmailToReceiver by $GLOBALS['TYPO3_CONF_VARS']['MAIL']['defaultMailFromAddress'] and use the original sender as Reply-To</source>
+            </trans-unit>
+            <trans-unit id="extconf.allowedSenderAddresses" xml:space="preserve">
+                <source>Additional allowed sender addresses: comma-separated addresses, or domains starting with @ (e.g. @example.org). The mail server must accept them.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

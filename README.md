@@ -55,10 +55,13 @@ core.
   90 days, by button or by the scheduler (`siteforms:cleanup`). See "Storing submissions".
 - A **guard against endless finisher loops**: a confirmation that shows the form itself no longer
   sends mails over and over. See "Confirmation loop guard".
+- Form mails are **sent from the installation's sender address**, so the mail server doesn't
+  reject them. The sender an editor entered becomes the Reply-To address. See "Sender address".
 - Labels in English and German.
 
 There is no site set. The only table of its own is `tx_siteforms_submission`. The only
-configuration is the client-side validation switch, see "Switching it off".
+configuration is the client-side validation switch (see "Switching it off") and the sender
+address settings (see "Sender address").
 
 ## Installation
 
@@ -490,6 +493,52 @@ If another extension also replaces `finishersDefinition.Confirmation.implementat
 the form configuration set with the higher priority wins (this one: 200). The event listener works
 either way.
 
+## Sender address
+
+### Why
+
+Many mail servers and SMTP accounts only accept mail from their own address. Anything else is
+rejected, for example with `550 Sender address is not allowed`. Mail from a foreign domain also
+fails SPF and DMARC checks at the receiving end and lands in spam.
+
+Form editors don't know this. In the email finishers they enter their own address as sender, or
+`{email}`, the visitor's address, so that replies go to the visitor. The mail server rejects the
+mail, the finisher throws an exception, and visitors only see "Due to a technical problem your form
+could not be submitted". The later finishers, including the confirmation, don't run.
+
+### What it does
+
+`Classes/EventListener/EnforcedSenderAddress.php` listens to `BeforeEmailFinisherInitializedEvent`,
+so it covers both EmailToSender and EmailToReceiver. Before each mail is built:
+
+- A sender that is `$GLOBALS['TYPO3_CONF_VARS']['MAIL']['defaultMailFromAddress']` or is in the
+  allow list (see below) stays unchanged.
+- Any other sender is replaced by `defaultMailFromAddress`. Placeholders such as `{email}` are
+  always replaced, because the visitor picks their value.
+- The original sender, with the sender name, becomes the Reply-To address. If the finisher already
+  has Reply-To recipients, they stay and the original sender is dropped.
+- The sender name stays. If it's empty, `defaultMailFromName` is used.
+- An empty sender is filled with `defaultMailFromAddress`, where core would throw an exception.
+- Each replacement is logged as a warning with the form identifier, so admins can correct the form.
+
+Without a valid `defaultMailFromAddress`, nothing changes: the extension doesn't know which address
+the mail server accepts.
+
+### Configuration
+
+Admin Tools > Settings > Extension Configuration > siteforms:
+
+- `enforceSender` (default: on) switches the feature off for the whole installation.
+- `allowedSenderAddresses`: further senders the mail server accepts, comma-separated. An entry
+  starting with `@` allows a whole domain, for example `@example.org`.
+
+For one form, set this in its definition:
+
+```yaml
+renderingOptions:
+  siteformsEnforceSender: false
+```
+
 ## Limitations
 
 - Only the **database** storage is site-aware. YAML forms in extensions or file mounts are shared
@@ -500,6 +549,9 @@ either way.
 - Stored submissions follow the site, not the page: an editor with the site root in their web
   mount sees all submissions of that site.
 - Retention is limited to 30, 60 or 90 days.
+- The sender check only sees the finisher options. Senders set by other extensions after
+  `BeforeEmailFinisherInitializedEvent`, or by custom finishers that don't dispatch it, are not
+  checked.
 - The extension builds on core classes marked `@internal` (`DatabaseStorageAdapter`,
   `FormDefinitionRepository`, `DatabasePermissionChecker`, `TranslationService`,
   `FormValueResolver`). Check them after

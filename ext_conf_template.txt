@@ -1,0 +1,4 @@
+# cat=mail; type=boolean; label=LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:extconf.enforceSender
+enforceSender = 1
+# cat=mail; type=string; label=LLL:EXT:siteforms/Resources/Private/Language/locallang.xlf:extconf.allowedSenderAddresses
+allowedSenderAddresses =

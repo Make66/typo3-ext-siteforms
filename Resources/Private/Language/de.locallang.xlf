@@ -231,6 +231,14 @@
                 <source>Show all submissions</source>
                 <target>Alle Einsendungen anzeigen</target>
             </trans-unit>
+            <trans-unit id="extconf.enforceSender" xml:space="preserve">
+                <source>Send form mails from the default sender address: replace any other sender of EmailToSender/EmailToReceiver by $GLOBALS['TYPO3_CONF_VARS']['MAIL']['defaultMailFromAddress'] and use the original sender as Reply-To</source>
+                <target>Formular-Mails mit der Standard-Absenderadresse senden: jeden anderen Absender von EmailToSender/EmailToReceiver durch $GLOBALS['TYPO3_CONF_VARS']['MAIL']['defaultMailFromAddress'] ersetzen und den ursprünglichen Absender als Antwortadresse (Reply-To) verwenden</target>
+            </trans-unit>
+            <trans-unit id="extconf.allowedSenderAddresses" xml:space="preserve">
+                <source>Additional allowed sender addresses: comma-separated addresses, or domains starting with @ (e.g. @example.org). The mail server must accept them.</source>
+                <target>Weitere erlaubte Absenderadressen: kommagetrennte Adressen oder Domains mit @ am Anfang (z. B. @example.org). Der Mailserver muss sie akzeptieren.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

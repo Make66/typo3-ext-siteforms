@@ -24,6 +24,10 @@ A loop guard (`SafeConfirmationFinisher` via `Configuration/Form/ConfirmationGua
 `RepeatedFinishGuard` event listener) stops a confirmation that renders the form again from running
 the finishers in an endless loop.
 
+The `EnforcedSenderAddress` event listener replaces email finisher senders the mail server may
+reject by `defaultMailFromAddress` and keeps the original sender as Reply-To (extension
+configuration `enforceSender`, `allowedSenderAddresses`).
+
 This is a public extension (TER). Keep code, labels and README free of installation- or
 customer-specific details such as site names, page uids or domains.
 
