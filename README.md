@@ -53,6 +53,8 @@ core.
 - A finisher **"Store submission (site)"** that stores each submission as JSON on the site root page,
   a backend module **"Form submissions"** to browse them per site, and deletion after 30, 60 or
   90 days, by button or by the scheduler (`siteforms:cleanup`). See "Storing submissions".
+- A **guard against endless finisher loops**: a confirmation that shows the form itself no longer
+  sends mails over and over. See "Confirmation loop guard".
 - Labels in English and German.
 
 There is no site set. The only table of its own is `tx_siteforms_submission`. The only
@@ -401,6 +403,48 @@ without it, run the command from cron.
   (`form_<hash>`), as core's `DeleteUploads` finisher does.
 - A file that can't be deleted is logged as a warning and counted as failed. The submission is still
   deleted, because the personal data in the JSON must not stay just because a file is locked.
+
+## Confirmation loop guard
+
+### Why
+
+The Confirmation finisher can show a content element instead of a text message. If an editor picks
+the content element that contains the form itself, an endless loop follows in a single request.
+Rendering the confirmation renders the form plugin. The plugin sees the same POST data and finishes
+the form again, with every finisher: mails, stored submissions, and the Confirmation finisher, which
+renders the form once more. It goes on until PHP stops the request. PHP's
+`max_execution_time` counts CPU time only, not time spent waiting on mail or the database, so this
+can mean thousands of mails. The same happens with a shortcut or container element that includes the form.
+EXT:form has no protection against it.
+
+The guard is always active. It has no configuration.
+
+### How
+
+Two parts:
+
+1. **Direct case** – `Classes/Domain/Finishers/SafeConfirmationFinisher.php` replaces core's
+   Confirmation finisher (form configuration set `Configuration/Form/ConfirmationGuard/`,
+   `finishersDefinition.Confirmation.implementationClassName`). If the chosen content element is
+   the content element that renders the form, it shows the confirmation message instead (core's
+   default message if the message is empty) and logs a warning. Everything else is core's behaviour.
+2. **Every other case** – `Classes/EventListener/RepeatedFinishGuard.php` listens to
+   `AfterCurrentPageIsResolvedEvent`. When a form is about to run its finishers, it records the form
+   (identifier including the content element uid) in TYPO3's runtime cache, which lives for one
+   request. If the same form comes to its finishers a second time in that request, the listener
+   sends it to its first page instead: no finisher runs again, the form is displayed, and a warning is
+   logged. Visitors then see the form below the first part of the confirmation. The logged warning
+   tells admins which form to fix.
+
+A simple recursion counter in the finisher doesn't work. The form plugin is uncached
+(`USER_INT`): when the confirmation renders it, TYPO3 only inserts a placeholder and runs the plugin
+later in the request, after the finisher has returned.
+
+The form editor shows a hint below the Confirmation finisher's content element field.
+
+If another extension also replaces `finishersDefinition.Confirmation.implementationClassName`,
+the form configuration set with the higher priority wins (this one: 200). The event listener works
+either way.
 
 ## Limitations
 

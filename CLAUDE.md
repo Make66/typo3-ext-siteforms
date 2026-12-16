@@ -19,6 +19,10 @@ site root page. The backend module `siteforms_submissions` lists them per site. 
 their uploaded files are deleted by the module (30/60/90 days) and by `siteforms:cleanup`. Both go
 through `SubmissionCleanupService`.
 
+A loop guard (`SafeConfirmationFinisher` via `Configuration/Form/ConfirmationGuard/`, and the
+`RepeatedFinishGuard` event listener) stops a confirmation that renders the form again from running
+the finishers in an endless loop.
+
 This is a public extension (TER). Keep code, labels and README free of installation- or
 customer-specific details such as site names, page uids or domains.
 

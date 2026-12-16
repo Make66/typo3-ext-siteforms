@@ -11,6 +11,10 @@
                 <source>Store submission on the site root page</source>
                 <target>Einsendung auf der Startseite der Website speichern</target>
             </trans-unit>
+            <trans-unit id="formEditor.elements.Form.finisher.Confirmation.editor.contentElement.siteformsDescription" xml:space="preserve">
+                <source>Don't choose the content element that shows this form. If you do, the confirmation message is shown instead.</source>
+                <target>Nicht das Inhaltselement wählen, das dieses Formular anzeigt – sonst wird stattdessen der Bestätigungstext angezeigt.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

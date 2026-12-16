@@ -1,0 +1,23 @@
+name: taketool/siteforms-confirmation-guard
+label: 'Site forms: confirmation loop guard'
+priority: 200
+
+prototypes:
+  standard:
+    formEditor:
+      translationFiles:
+        200: 'EXT:siteforms/Resources/Private/Language/locallang_form.xlf'
+
+    finishersDefinition:
+      Confirmation:
+        implementationClassName: Taketool\Siteforms\Domain\Finishers\SafeConfirmationFinisher
+
+    formElementsDefinition:
+      Form:
+        formEditor:
+          propertyCollections:
+            finishers:
+              50:
+                editors:
+                  200:
+                    description: formEditor.elements.Form.finisher.Confirmation.editor.contentElement.siteformsDescription

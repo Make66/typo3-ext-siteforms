@@ -9,6 +9,9 @@
             <trans-unit id="formEditor.elements.Form.finisher.SiteformsSubmission.editor.header.label" xml:space="preserve">
                 <source>Store submission on the site root page</source>
             </trans-unit>
+            <trans-unit id="formEditor.elements.Form.finisher.Confirmation.editor.contentElement.siteformsDescription" xml:space="preserve">
+                <source>Don't choose the content element that shows this form. If you do, the confirmation message is shown instead.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>
