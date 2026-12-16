@@ -8,7 +8,7 @@ $EM_CONF[$_EXTKEY] = [
     'author' => 'Martin Keller',
     'author_email' => 'martin.keller@taketool.de',
     'author_company' => 'Taketool GmbH',
-    'version' => '1.2.0',
+    'version' => '1.3.0',
     'constraints' => [
         'depends' => [
             'typo3' => '14.3.0-14.99.99',
@@ -17,6 +17,7 @@ $EM_CONF[$_EXTKEY] = [
         'conflicts' => [],
         'suggests' => [
             'scheduler' => '14.3.0-14.99.99',
+            'dashboard' => '14.3.0-14.99.99',
         ],
     ],
 ];

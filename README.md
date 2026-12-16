@@ -74,6 +74,12 @@ Then move forms that already exist on pid 0 to their sites (see "Moving existing
 Until you do, they keep working in the frontend, but they are no longer offered in any form
 picker.
 
+**After every update** run `extension:setup -e siteforms` and `cache:flush` again. New versions
+add services, constructor arguments or table columns. Until the caches are flushed, TYPO3 keeps
+using the old compiled dependency injection container. The backend module then fails with an HTTP 500
+(`TypeError … __construct(): Argument #n … must be of type …`), even though the code is fine.
+Updating through the Extension Manager flushes the caches automatically.
+
 ## How it works
 
 ### Design decisions
@@ -394,6 +400,22 @@ Viewing and exporting need read access (`tables_select`), deleting needs modify 
 posted submissions doesn't belong to the current site and form, nothing is exported or deleted and
 the attempt is logged as a warning. A submission of another site is neither shown nor deleted. A user without modify permission who tries to delete gets an error message,
 and the attempt is logged as a warning.
+
+## Dashboard widget
+
+With EXT:dashboard installed, the widget "Latest form submissions" (`siteforms_latest_submissions`,
+group "General") shows the 5 most recent submissions: date, form label and the first filled value.
+Every row links to the submission's detail view in the submissions module.
+
+Its setting "Site" lists the sites whose submissions the user may read, plus "All my sites" (the
+default). The rule is the same as in the module: admins see everything, other users need read access
+to `tx_siteforms_submission` and access to the site's root page. With "All my sites" and more than one
+site, each row also shows the site. If the widget covers exactly one site, its footer links to that
+site's overview in the module. A site the user later loses access to shows nothing, not everything.
+
+EXT:dashboard is only suggested. The widget class is excluded from the autoloaded services and
+registered in `Configuration/Services.php` only if the dashboard is installed, as the core's own
+optional widgets do.
 
 ## Retention cleanup: `siteforms:cleanup`
 

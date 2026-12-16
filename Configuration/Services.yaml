@@ -8,6 +8,8 @@ services:
     resource: '../Classes/*'
     exclude:
       - '../Classes/Service/CleanupResult.php'
+      # Registered in Services.php only if EXT:dashboard is installed
+      - '../Classes/Widgets/*'
 
   # Replaces the core database storage adapter; see README.md
   Taketool\Siteforms\Storage\SiteAwareDatabaseStorageAdapter:

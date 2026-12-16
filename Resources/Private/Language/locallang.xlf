@@ -150,6 +150,30 @@
             <trans-unit id="module.export.column.page" xml:space="preserve">
                 <source>Page ID</source>
             </trans-unit>
+            <trans-unit id="widget.latestSubmissions.title" xml:space="preserve">
+                <source>Latest form submissions</source>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.titleForSite" xml:space="preserve">
+                <source>Latest form submissions: %s</source>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.description" xml:space="preserve">
+                <source>The 5 most recent form submissions of one site, or of all sites you have access to, with the form they were sent with.</source>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.setting.site" xml:space="preserve">
+                <source>Site</source>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.setting.site.all" xml:space="preserve">
+                <source>All my sites</source>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.column.form" xml:space="preserve">
+                <source>Form</source>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.empty" xml:space="preserve">
+                <source>No form submissions yet.</source>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.showAll" xml:space="preserve">
+                <source>Show all submissions</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

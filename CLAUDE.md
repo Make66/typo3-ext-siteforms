@@ -17,7 +17,8 @@ It also stores submissions: finisher `SiteformsSubmission` (form configuration s
 `Configuration/Form/SubmissionStorage/`) writes a JSON snapshot to `tx_siteforms_submission` on the
 site root page. The backend module `siteforms_submissions` lists them per site. Submissions and
 their uploaded files are deleted by the module (30/60/90 days) and by `siteforms:cleanup`. Both go
-through `SubmissionCleanupService`.
+through `SubmissionCleanupService`. With EXT:dashboard installed, the widget `siteforms_latest_submissions`
+(`Classes/Widgets/`, registered conditionally in `Configuration/Services.php`) shows the latest 5.
 
 A loop guard (`SafeConfirmationFinisher` via `Configuration/Form/ConfirmationGuard/`, and the
 `RepeatedFinishGuard` event listener) stops a confirmation that renders the form again from running

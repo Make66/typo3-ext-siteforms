@@ -199,6 +199,38 @@
                 <source>Page ID</source>
                 <target>Seiten-ID</target>
             </trans-unit>
+            <trans-unit id="widget.latestSubmissions.title" xml:space="preserve">
+                <source>Latest form submissions</source>
+                <target>Neueste Formular-Einsendungen</target>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.titleForSite" xml:space="preserve">
+                <source>Latest form submissions: %s</source>
+                <target>Neueste Formular-Einsendungen: %s</target>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.description" xml:space="preserve">
+                <source>The 5 most recent form submissions of one site, or of all sites you have access to, with the form they were sent with.</source>
+                <target>Die 5 neuesten Formular-Einsendungen einer Website oder aller Websites, auf die Sie Zugriff haben, mit dem jeweiligen Formular.</target>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.setting.site" xml:space="preserve">
+                <source>Site</source>
+                <target>Website</target>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.setting.site.all" xml:space="preserve">
+                <source>All my sites</source>
+                <target>Alle meine Websites</target>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.column.form" xml:space="preserve">
+                <source>Form</source>
+                <target>Formular</target>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.empty" xml:space="preserve">
+                <source>No form submissions yet.</source>
+                <target>Noch keine Formular-Einsendungen.</target>
+            </trans-unit>
+            <trans-unit id="widget.latestSubmissions.showAll" xml:space="preserve">
+                <source>Show all submissions</source>
+                <target>Alle Einsendungen anzeigen</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

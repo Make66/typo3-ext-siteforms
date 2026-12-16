@@ -138,6 +138,28 @@ final readonly class SubmissionRepository
         return array_map($this->decode(...), $rows);
     }
 
+    /**
+     * @param array<int> $pids
+     * @return list<array<string, mixed>> newest first, with "data" decoded
+     */
+    public function findLatest(array $pids, int $limit): array
+    {
+        if ($pids === []) {
+            return [];
+        }
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);
+        $rows = $queryBuilder
+            ->select('*')
+            ->from(self::TABLE)
+            ->where($queryBuilder->expr()->in('pid', $queryBuilder->createNamedParameter(array_values($pids), ArrayParameterType::INTEGER)))
+            ->orderBy('crdate', 'DESC')
+            ->addOrderBy('uid', 'DESC')
+            ->setMaxResults($limit)
+            ->executeQuery()
+            ->fetchAllAssociative();
+        return array_map($this->decode(...), $rows);
+    }
+
     public function countByForm(int $pid, string $formIdentifier): int
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);

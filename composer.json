@@ -16,7 +16,8 @@
         "typo3/cms-form": "^14.3"
     },
     "suggest": {
-        "typo3/cms-scheduler": "Runs siteforms:cleanup regularly (task \"Execute console commands\")"
+        "typo3/cms-scheduler": "Runs siteforms:cleanup regularly (task \"Execute console commands\")",
+        "typo3/cms-dashboard": "Dashboard widget \"Latest form submissions\""
     },
     "autoload": {
         "psr-4": {
