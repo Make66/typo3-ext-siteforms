@@ -371,6 +371,11 @@ which submissions are shown. Pages outside any site show a hint.
   shows the number of submissions, the date of the latest one, and its 20 most recent submissions,
   newest first, with date, the first three filled values and the language. "Show all" opens a paged
   list (50 per page) of that form.
+- **Collapse and expand:** a button in each panel's header collapses or expands its submissions,
+  like the tables of the "Records" module. The state is stored per user and per form in the
+  backend user settings (`moduleData.siteforms_submissions.collapsedForms`, the same mechanism the
+  "Records" module uses for `collapsedTables`), so a collapsed form stays collapsed on the next
+  visit. Form identifiers carry the site prefix, so the state is per site as well.
 - **Rows:** the first column holds the selection checkbox. Every other cell (date, values, language)
   links to the detail view.
 - **Selection:** each form panel (and the paged list) has its own selection, built on the core's
@@ -394,8 +399,13 @@ which submissions are shown. Pages outside any site show a hint.
   identifier, type and display value. Line breaks are kept, HTML is escaped. Files are linked if
   they still exist, otherwise marked "file no longer available".
 - **Delete one submission** (detail view), for example for a GDPR deletion request.
-- **Delete old submissions** (overview): choose 30, 60 or 90 days. After a confirmation, every
-  submission of the current site older than that is deleted, with its files.
+- **Delete old submissions** (overview, docheader): a dropdown button offers "older than 30, 60 or
+  90 days". After a confirmation that names the site and the number of days, every submission of
+  the current site older than that is deleted, with its files. It sits in the docheader because it
+  acts on the whole site, not on one form panel. Users without modify access don't see it. The
+  docheader only takes buttons and dropdowns, and its items are links or buttons, so the items
+  carry their configuration as JSON and `submission-selection.js` posts the request with the
+  backend's CSRF token after the confirmation.
 
 Delete actions and the export of a selection are POST requests with the backend's CSRF token.
 Viewing and exporting need read access (`tables_select`), deleting needs modify access

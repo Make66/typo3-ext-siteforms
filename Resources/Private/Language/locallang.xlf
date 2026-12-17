@@ -42,6 +42,9 @@
             <trans-unit id="module.showAll" xml:space="preserve">
                 <source>Show all %d submissions</source>
             </trans-unit>
+            <trans-unit id="module.toggleGroup" xml:space="preserve">
+                <source>Collapse or expand the submissions of form "%s"</source>
+            </trans-unit>
             <trans-unit id="module.column.date" xml:space="preserve">
                 <source>Submitted</source>
             </trans-unit>
@@ -97,7 +100,7 @@
                 <source>Delete old submissions?</source>
             </trans-unit>
             <trans-unit id="module.purge.confirm.message" xml:space="preserve">
-                <source>All submissions of %s older than the selected number of days, and their uploaded files, will be deleted permanently.</source>
+                <source>All submissions of %1$s older than %2$d days, and their uploaded files, will be deleted permanently.</source>
             </trans-unit>
             <trans-unit id="module.delete.button" xml:space="preserve">
                 <source>Delete submission</source>

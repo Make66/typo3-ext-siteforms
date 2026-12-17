@@ -14,6 +14,9 @@ return [
         'iconIdentifier' => 'siteforms-module-submissions',
         'labels' => 'LLL:EXT:siteforms/Resources/Private/Language/locallang_mod.xlf',
         'navigationComponent' => '@typo3/backend/tree/page-tree-element',
+        'moduleData' => [
+            'collapsedForms' => [],
+        ],
         'routes' => [
             '_default' => [
                 'target' => SubmissionModuleController::class . '::indexAction',

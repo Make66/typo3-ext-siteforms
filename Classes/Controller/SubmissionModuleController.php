@@ -11,6 +11,7 @@ use Taketool\Siteforms\Domain\Repository\SubmissionRepository;
 use Taketool\Siteforms\Service\SiteStorageResolver;
 use Taketool\Siteforms\Service\SubmissionCleanupService;
 use TYPO3\CMS\Backend\Attribute\AsController;
+use TYPO3\CMS\Backend\Module\ModuleData;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
@@ -63,17 +64,22 @@ final readonly class SubmissionModuleController
             return $view->renderResponse('SubmissionModule/Message');
         }
 
+        $moduleData = $request->getAttribute('moduleData');
+        $collapsedForms = $moduleData instanceof ModuleData ? $moduleData->get('collapsedForms', []) : [];
         $forms = $this->submissionRepository->findFormsByPid($context['pid']);
         foreach ($forms as $index => $form) {
+            $forms[$index]['collapsed'] = is_array($collapsedForms) && !empty($collapsedForms[$form['form_identifier']]);
             $entries = $this->submissionRepository->findByForm($context['pid'], $form['form_identifier'], self::ENTRIES_PER_GROUP);
             $forms[$index]['entries'] = array_map($this->addPreview(...), $entries);
             $forms[$index]['hasMore'] = $form['count'] > self::ENTRIES_PER_GROUP;
             $forms[$index]['actions'] = $this->buildSelectionActions($context, $form['form_identifier'], 0);
         }
 
+        if ($context['canModify']) {
+            $this->addPurgeButton($view, $context);
+        }
         $view->assignMultiple($context + [
             'forms' => $forms,
-            'allowedDays' => SubmissionCleanupService::ALLOWED_DAYS,
         ]);
         return $view->renderResponse('SubmissionModule/Index');
     }
@@ -513,6 +519,40 @@ final readonly class SubmissionModuleController
                 ContextualFeedbackSeverity::WARNING
             );
         }
+    }
+
+    /**
+     * Docheader dropdown "Delete old submissions" with one item per allowed age. The items carry
+     * their configuration for submission-selection.js, which confirms and posts to the purge route.
+     *
+     * @param array{id: int, siteLabel: string} $context
+     */
+    private function addPurgeButton(ModuleTemplate $view, array $context): void
+    {
+        $languageService = $this->getLanguageService();
+        $dropDown = $this->componentFactory->createDropDownButton()
+            ->setLabel($this->translate('module.purge.button'))
+            ->setShowLabelText(true)
+            ->setIcon($this->iconFactory->getIcon('actions-delete', IconSize::SMALL))
+            ->addItem($this->componentFactory->createDropDownHeader()->setLabel($this->translate('module.purge.label')));
+        foreach (SubmissionCleanupService::ALLOWED_DAYS as $days) {
+            $configuration = [
+                'url' => $this->moduleUri('purge', []),
+                'id' => $context['id'],
+                'days' => $days,
+                'title' => $this->translate('module.purge.confirm.title'),
+                'content' => sprintf($this->translate('module.purge.confirm.message'), $context['siteLabel'], $days),
+                'ok' => $languageService->sL('LLL:EXT:core/Resources/Private/Language/locallang_common.xlf:delete'),
+                'cancel' => $languageService->sL('LLL:EXT:core/Resources/Private/Language/locallang_common.xlf:cancel'),
+            ];
+            $dropDown->addItem(
+                $this->componentFactory->createDropDownItem()
+                    ->setTag('button')
+                    ->setLabel(sprintf($this->translate('module.purge.days'), $days))
+                    ->setAttribute('data-siteforms-purge', (string)json_encode($configuration, JSON_THROW_ON_ERROR))
+            );
+        }
+        $view->addButtonToButtonBar($dropDown);
     }
 
     private function addBackButton(ModuleTemplate $view, string $uri): void
